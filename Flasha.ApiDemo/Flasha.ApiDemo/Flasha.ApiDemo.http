@@ -1,0 +1,6 @@
+@Flasha.ApiDemo_HostAddress = http://localhost:5118
+
+GET {{Flasha.ApiDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
