@@ -10,6 +10,7 @@
         <th>Course Name</th>
         <th>Instructor</th>
         <th>Duration in Hours</th>
+        <th>Actions</th>
     </tr>
     </thead>
     <tbody>
@@ -19,6 +20,10 @@
             <td>@course.CourseName</td>
                 <td>@course.Instructor</td>
                 <td>@course.DurationHours</td>
+                <td>
+                    <a asp-action ="Edit" asp-route-id="@course.Id">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@course.Id">Delete</a>
+                    </td>
     </tr>
         }
 
