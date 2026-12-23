@@ -26,11 +26,69 @@ namespace Flasha.MvcDemo.Controllers
             return View(courses);
         }
         //==========================================
+        public IActionResult Create()
+        {
+            return View();
+        }
+        //===================================
+        [HttpPost]
+        public async Task<IActionResult> Create(Course course)
+        {
+            _context.Courses.Add(course);
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
 
 
+        //===========================================
+        public IActionResult Edit(int id)
+        {
+            var course = _context.Courses.Find(id);
+            if (course == null)
+            {
+                return NotFound();
+            }
 
+            return View(course);
+        }
+        //===========================================
+        [HttpPost]
+        public IActionResult Edit(Course course)
+        {
+           
 
+            _context.Courses.Update(course);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+        //=======================================
+
+        public IActionResult Delete(int id)
+        {
+            var course = _context.Courses.Find(id);
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            return View(course);
+        }
+        //====================================================
+        // DELETE: Remove the course after user confirms
+        [HttpPost, ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var course = _context.Courses.Find(id);
+            if (course != null)
+            {
+                _context.Courses.Remove(course);
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
 
 
     }
 }
+//===========================================================

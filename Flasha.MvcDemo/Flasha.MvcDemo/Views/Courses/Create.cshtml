@@ -1,12 +1,12 @@
-﻿@* @model Flasha.MvcDemo.Models.Course
+﻿@model Flasha.MvcDemo.Models.Course
 
 <h2>Create Course</h2>
 
 <form asp-action="Create" method="post">
     <div>
         <label>Name:</label><br />
-        <input asp-for="Name" />
-        <span asp-validation-for="Name" style="color:red"></span>
+        <input asp-for="CourseName" />
+        @* <span asp-validation-for="CourseName" style="color:red"></span> *@
     </div>
 
     <br />
@@ -14,11 +14,11 @@
     <div>
         <label>Duration (Hours):</label><br />
         <input asp-for="DurationHours" />
-        <span asp-validation-for="DurationHours" style="color:red"></span>
+        @* <span asp-validation-for="DurationHours" style="color:red"></span> *@
     </div>
 
     <br />
 
     <button type="submit">Save</button>
     <a asp-action="Index">Back to List</a>
-</form> *@
+</form>
