@@ -5,9 +5,11 @@ namespace Flasha.ApiDemo.Interfaces
     public interface ICourseService
     {
 
-        public List<Course> GetAllCourses();
-        public Course? GetCourseById(int id);
-        public Course AddCourse(Course newCourse);
+        Task<List<Course>> GetAllCoursesAsync();
+        Task<Course?> GetCourseByIdAsync(int id);
+        Task<Course> AddCourseAsync(Course newCourse);
+        Task<Course?> UpdateCourseAsync(int id, Course updatedCourse);
+        Task<bool> DeleteCourseAsync(int id);
 
 
     }

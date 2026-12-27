@@ -24,17 +24,17 @@ namespace Flasha.ApiDemo.Controllers
 
         //=======================================
         [HttpGet]
-        public ActionResult<List<Course>> GetAll() 
+        public async Task <IActionResult> GetAll() 
         {
-            var courses = _courseService.GetAllCourses();
+            var courses = await _courseService.GetAllCoursesAsync();
             return Ok(courses);
         }
         //=============================================
         [HttpGet("{id}")]
-        public ActionResult<Course> GetById(int id) 
+        public async Task<IActionResult> GetById(int id) 
         {
             //var course = courses.FirstOrDefault(course=> course.Id == id);
-            var course =_courseService.GetCourseById(id);
+            var course =await _courseService.GetCourseByIdAsync(id);
 
             if (course == null) 
             {
@@ -45,7 +45,7 @@ namespace Flasha.ApiDemo.Controllers
         }
         //==================================================
         [HttpPost]
-        public ActionResult<Course> Create([FromBody] Course newCourse) 
+        public async Task<IActionResult> Create([FromBody] Course newCourse) 
         {
 
             if (newCourse == null) 
@@ -55,8 +55,33 @@ namespace Flasha.ApiDemo.Controllers
             //newCourse.Id = courses.Count + 1;
             //courses.Add(newCourse);
 
-            var addedCourse = _courseService.AddCourse(newCourse);
+            var addedCourse = await _courseService.AddCourseAsync(newCourse);
             return Ok(addedCourse);
+        }
+        //==============================================
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, Course updatedCourse) 
+        {
+            var updated =await _courseService.UpdateCourseAsync(id, updatedCourse);
+
+            if (updated == null) 
+            {
+                return NotFound();
+            }
+            return Ok(updated);
+        
+        }
+
+        //=============================================
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id) 
+        {
+            var deleted = await _courseService.DeleteCourseAsync(id);
+            if (!deleted) 
+            {
+                return NotFound(new { message = $"Course with ID {id} not found." });
+            }
+            return NoContent();//204 no content
         }
 
 

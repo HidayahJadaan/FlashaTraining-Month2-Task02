@@ -7,7 +7,7 @@ namespace Flasha.ApiDemo.Data
     {
 
 
-       public AppDbContext(DbContextOptions<AppDbContext> options) 
+       public AppDbContext(DbContextOptions<AppDbContext> options) :base(options)
         {
         }
         //========================
