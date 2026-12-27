@@ -34,16 +34,21 @@ namespace Flasha.MvcDemo.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(Course course)
         {
+            if (!ModelState.IsValid) 
+            {
+                return View(course);
+            }
             _context.Courses.Add(course);
             await _context.SaveChangesAsync();
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
 
 
         //===========================================
-        public IActionResult Edit(int id)
+        public  async Task<IActionResult> Edit(int id)
         {
-            var course = _context.Courses.Find(id);
+            var course = await _context.Courses.FindAsync(id);
+            
             if (course == null)
             {
                 return NotFound();
@@ -53,19 +58,26 @@ namespace Flasha.MvcDemo.Controllers
         }
         //===========================================
         [HttpPost]
-        public IActionResult Edit(Course course)
+        public async Task<IActionResult> Edit(int id, Course course)
         {
-           
+            if (id != course.Id)
+            {
+                return BadRequest();
+            }
+            if (!ModelState.IsValid) 
+            {
+                return View(course);
+            }
 
             _context.Courses.Update(course);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return RedirectToAction("Index");
         }
         //=======================================
-
-        public IActionResult Delete(int id)
+        // DELETE: GET (Confirmation page)
+        public async Task<IActionResult> Delete(int id)
         {
-            var course = _context.Courses.Find(id);
+            var course = await _context.Courses.FindAsync(id);
             if (course == null)
             {
                 return NotFound();
@@ -76,13 +88,13 @@ namespace Flasha.MvcDemo.Controllers
         //====================================================
         // DELETE: Remove the course after user confirms
         [HttpPost, ActionName("Delete")]
-        public IActionResult DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var course = _context.Courses.Find(id);
+            var course = await _context.Courses.FindAsync(id);
             if (course != null)
             {
                 _context.Courses.Remove(course);
-                _context.SaveChanges();
+               await _context.SaveChangesAsync();
             }
 
             return RedirectToAction("Index");
