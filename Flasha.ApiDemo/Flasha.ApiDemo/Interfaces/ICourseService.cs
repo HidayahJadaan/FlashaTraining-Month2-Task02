@@ -7,6 +7,7 @@ namespace Flasha.ApiDemo.Interfaces
 
         Task<List<Course>> GetAllCoursesAsync();
         Task<Course?> GetCourseByIdAsync(int id);
+        Task<Course?> GetCourseWithEnrollmentsAsync(int id);
         Task<Course> AddCourseAsync(Course newCourse);
         Task<Course?> UpdateCourseAsync(int id, Course updatedCourse);
         Task<bool> DeleteCourseAsync(int id);

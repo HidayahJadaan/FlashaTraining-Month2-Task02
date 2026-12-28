@@ -13,6 +13,7 @@ namespace Flasha.ApiDemo.Data
         //========================
         public DbSet<Course> Courses { get; set; }
         public DbSet<Trainee> Trainees { get; set; }
+        public DbSet<Enrollment> Enrollments { get; set; }
 
     }
 }

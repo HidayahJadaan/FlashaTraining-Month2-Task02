@@ -1,5 +1,6 @@
 using Flasha.ApiDemo.Data;
 using Flasha.ApiDemo.Interfaces;
+using Flasha.ApiDemo.Repositories;
 using Flasha.ApiDemo.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<ICourseService, CourseService>();
 
 var app = builder.Build();

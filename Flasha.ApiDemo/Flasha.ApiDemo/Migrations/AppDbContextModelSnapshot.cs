@@ -42,6 +42,28 @@ namespace Flasha.ApiDemo.Migrations
                     b.ToTable("Courses");
                 });
 
+            modelBuilder.Entity("Flasha.ApiDemo.Models.Enrollment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StudentName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.ToTable("Enrollments");
+                });
+
             modelBuilder.Entity("Flasha.ApiDemo.Models.Trainee", b =>
                 {
                     b.Property<int>("id")
@@ -63,6 +85,20 @@ namespace Flasha.ApiDemo.Migrations
                     b.HasKey("id");
 
                     b.ToTable("Trainees");
+                });
+
+            modelBuilder.Entity("Flasha.ApiDemo.Models.Enrollment", b =>
+                {
+                    b.HasOne("Flasha.ApiDemo.Models.Course", null)
+                        .WithMany("Enrollments")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Flasha.ApiDemo.Models.Course", b =>
+                {
+                    b.Navigation("Enrollments");
                 });
 #pragma warning restore 612, 618
         }

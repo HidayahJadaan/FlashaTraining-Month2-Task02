@@ -11,5 +11,7 @@ namespace Flasha.ApiDemo.Models
         public string CourseName { get; set; }
         [Range(1,500)]
         public int DurationHours { get; set; }
+
+        public List<Enrollment> Enrollments { get; set; } = new();
     }
 }

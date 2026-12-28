@@ -44,6 +44,22 @@ namespace Flasha.ApiDemo.Controllers
             return Ok(course);
         }
         //==================================================
+        // GET: /api/courses/1/enrollments 
+        [HttpGet("{id}/enrollments")]
+        public async Task<IActionResult> GetWithEnrollments(int id)
+        {
+            var course = await _courseService.GetCourseWithEnrollmentsAsync(id);
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(course); 
+        }
+
+
+
+        //=========================================================
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Course newCourse) 
         {
